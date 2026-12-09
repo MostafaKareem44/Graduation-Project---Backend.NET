@@ -1,0 +1,37 @@
+:root { color-scheme: light; font: 16px/1.4 "Segoe UI", system-ui, sans-serif; color: #18283c; background: #edf3f9; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header { background: #0c223a; color: #f8fbff; }
+.mast, main { width: min(100% - 2rem, 74rem); margin-inline: auto; }
+.mast { min-height: 4rem; display: flex; align-items: center; justify-content: space-between; }
+.wordmark { font-size: 1.15rem; font-weight: 700; letter-spacing: -.015em; }
+main { margin-block: 2rem 4rem; }
+.panel { background: #fff; border: 1px solid #dbe5ef; border-radius: .85rem; padding: 1.1rem; min-width: 0; }
+.login { max-width: 23rem; margin: 4rem auto 0; display: grid; gap: 1rem; }
+h1, h2 { line-height: 1.15; margin: 0 0 .9rem; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: 1.15rem; }
+label { display: grid; gap: .35rem; color: #3c5269; font-size: .85rem; font-weight: 650; }
+input, select, button { padding: .6rem .8rem; border-radius: .45rem; font: inherit; }
+input, select { color: #17293d; border: 1px solid #aebfd1; background: #fff; min-width: 0; }
+button { color: white; background: #185c97; border: 1px solid #185c97; cursor: pointer; font-weight: 650; }
+button:hover { background: #124879; }
+.secondary { background: transparent; border-color: #647d96; }
+:focus-visible { outline: .18rem solid #e1a434; outline-offset: .14rem; }
+.scope { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.15rem; }
+.scope input { width: min(20rem, 72vw); }
+.stats, .grid { display: grid; gap: 1rem; }
+.stats { grid-template-columns: repeat(3, 1fr); margin-bottom: 1rem; }
+.stats span { display: block; font-size: .86rem; color: #3c5269; }
+.stats strong { font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; text-align: left; }
+th, td { border-bottom: 1px solid #e4ebf3; padding: .55rem .45rem; }
+th { white-space: nowrap; color: #3c5269; background: #f4f8fc; }
+tbody tr:last-child td { border-bottom: 0; }
+#feedback { color: #304c67; margin-block: .8rem; }
+#feedback:empty { display: none; }
+@media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 440px) { main { margin-block-start: 1rem; } .stats { gap: .45rem; } .stats .panel { padding: .65rem; } }

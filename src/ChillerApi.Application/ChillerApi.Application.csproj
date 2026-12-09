@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../ChillerApi.Domain/ChillerApi.Domain.csproj" />
+    <ProjectReference Include="../ChillerApi.Contracts/ChillerApi.Contracts.csproj" />
+  </ItemGroup>
+</Project>

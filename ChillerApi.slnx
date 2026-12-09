@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChillerApi.Api/ChillerApi.Api.csproj" />
+    <Project Path="src/ChillerApi.Application/ChillerApi.Application.csproj" />
+    <Project Path="src/ChillerApi.Contracts/ChillerApi.Contracts.csproj" />
+    <Project Path="src/ChillerApi.Domain/ChillerApi.Domain.csproj" />
+    <Project Path="src/ChillerApi.Infrastructure/ChillerApi.Infrastructure.csproj" />
+    <Project Path="src/ChillerApi.Simulator/ChillerApi.Simulator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ChillerApi.Tests/ChillerApi.Tests.csproj" />
+  </Folder>
+</Solution>

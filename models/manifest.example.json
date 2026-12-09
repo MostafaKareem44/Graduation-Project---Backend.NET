@@ -1,0 +1,23 @@
+{
+  "version": "toshiba-v1",
+  "format": "onnx",
+  "runtimeVersion": "1.24.4",
+  "artifact": "toshiba-v1.onnx",
+  "sha256": "REPLACE_WITH_64_HEX_CHARACTERS_FROM_THE_APPROVED_ARTIFACT",
+  "features": [
+    { "name": "chilledDeltaTC", "unit": "degC", "type": "float32", "offset": 0, "scale": 1 }
+  ],
+  "missingValuePolicy": "reject",
+  "historyRows": 2,
+  "sampleMinutes": 5,
+  "taskType": "Forecast",
+  "horizonMinutes": 60,
+  "inputName": "measurements",
+  "outputName": "risk_score",
+  "outputSemantics": "score",
+  "faultCode": "poor-cooling-performance",
+  "alertThreshold": 0.7,
+  "goldenCases": [
+    { "input": [1.5, 1.0], "expectedScore": 0.75, "tolerance": 0.0001 }
+  ]
+}

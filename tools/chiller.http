@@ -1,0 +1,41 @@
+@base=http://localhost:5083
+@viewerToken=replace-with-staff-access-token
+@senderToken=replace-with-simulator-access-token
+@runId=ad6d347f-b1b4-46ae-9224-31d3c33cd1fa
+@device=CH_01
+
+GET {{base}}/health
+
+###
+
+POST {{base}}/api/v1/telemetry
+Authorization: Bearer {{senderToken}}
+Content-Type: application/json
+
+{
+  "deviceId": "{{device}}",
+  "observedAt": "2025-01-01T00:15:00Z",
+  "schemaVersion": 1,
+  "runId": "{{runId}}",
+  "values": {
+    "chilledInC": 11.82,
+    "chilledOutC": 8.77,
+    "chilledPressureBar": 5.44,
+    "loadPressureBar": 4.76
+  }
+}
+
+###
+
+GET {{base}}/api/v1/chillers/{{device}}/readings/latest?source=Simulation&runId={{runId}}
+Authorization: Bearer {{viewerToken}}
+
+###
+
+GET {{base}}/api/v1/dashboard/summary?source=Simulation&runId={{runId}}
+Authorization: Bearer {{viewerToken}}
+
+###
+
+GET {{base}}/openapi/v1.json
+Authorization: Bearer {{viewerToken}}

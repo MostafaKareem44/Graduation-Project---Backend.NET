@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chiller operations</title>
+  <link rel="stylesheet" href="/demo/style.css">
+  <script src="/demo/dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="mast"><span class="wordmark">Chiller operations</span><button id="logout" class="secondary" hidden>Sign out</button></div>
+  </header>
+  <main>
+    <form id="login" class="panel login">
+      <h1>Sign in</h1>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="feedback" role="status"></p>
+    <div id="dashboard" hidden>
+      <form id="scope" class="scope">
+        <label>Data source
+          <select name="source"><option>Simulation</option><option>Live</option><option>Historical</option></select>
+        </label>
+        <label>Run ID <input name="runId" placeholder="Paste a run ID" required></label>
+        <button type="submit">Refresh</button>
+      </form>
+      <section class="stats" aria-label="Operational totals">
+        <div class="panel"><span>Reporting chillers</span><strong id="devices">—</strong></div>
+        <div class="panel"><span>Active alerts</span><strong id="active">—</strong></div>
+        <div class="panel"><span>Queued predictions</span><strong id="queue">—</strong></div>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <h2>Latest readings</h2>
+          <div class="scroll"><table>
+            <thead><tr><th>Device</th><th>Observed (UTC)</th><th>Received (UTC)</th></tr></thead>
+            <tbody id="readings"></tbody>
+          </table></div>
+        </section>
+        <section class="panel">
+          <h2>Alerts</h2>
+          <div class="scroll"><table>
+            <thead><tr><th>Device</th><th>Fault</th><th>Status</th></tr></thead><tbody id="alerts"></tbody>
+          </table></div>
+        </section>
+        <section class="panel">
+          <h2>Latest predictions</h2>
+          <div class="scroll"><table>
+            <thead><tr><th>Device</th><th>Model</th><th>Result</th><th>Score</th></tr></thead><tbody id="predictions"></tbody>
+          </table></div>
+        </section>
+        <section class="panel">
+          <h2>Work orders</h2>
+          <div class="scroll"><table>
+            <thead><tr><th>ID</th><th>Device</th><th>Summary</th><th>Status</th></tr></thead><tbody id="orders"></tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
